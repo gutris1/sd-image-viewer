@@ -11,13 +11,12 @@
   opacity: 0;
   background: var(--sdimgviewer-background);
   background-repeat: repeat;
-  transition: opacity .2s ease;
+  transition: opacity .15s ease;
   overflow: hidden;
 }
 
 #lightboxModal.display {
   opacity: 1;
-  transition: opacity .25s ease;
 }
 
 #modalWrapper {
@@ -69,34 +68,47 @@
   pointer-events: none !important;
 }
 
-#lightboxModal > .modalControls > span {
+#lightboxModal > .modalControls > span,
+#lightboxModal > .modalControls > a {
   display: flex;
   align-items: center;
   justify-content: center;
   position: absolute;
   z-index: 9999;
   top: 0;
-  height: 36px;
-  width: 36px;
-  padding: 7px;
-  box-shadow: 0 0 5px 1px #000;
-  color: var(--primary-500);
+  height: 40px;
+  width: 40px;
+  padding: 5px;
+  margin: 0;
+  box-shadow: var(--sd-img-scripts-cb-bs);
+  color: var(--primary-400);
   background: var(--input-background-fill);
   transition: .2s ease;
   pointer-events: auto;
 }
 
-#lightboxModal > .modalControls > span:hover {
-  color: var(--background-fill-primary);
-  background: var(--primary-500);
+#lightboxModal > .modalControls > a {
+  top: 50%;
+  height: 60px;
+  width: 54px;
+  border-radius: 0;
+  padding: 0;
+  transform: scale(0);
+}
+
+#lightboxModal > .modalControls > span:hover,
+#lightboxModal > .modalControls > a:hover {
+  color: var(--sd-img-scripts-cb-c-h) !important;
+  box-shadow: var(--sd-img-scripts-cb-bs-h) !important;
+  background: var(--primary-400) !important;
 }
 
 #lightboxModal > .modalControls > span > svg {
-  position: relative;
-  top: 0;
-  height: 100%;
-  width: 100%;
-  filter: drop-shadow(0 0 2px rgb(0 0 0 / 60%));
+  top: -1px;
+  right: unset;
+  height: 32px;
+  width: 32px;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 60%)) drop-shadow(0 0 0px rgb(0 0 0 / 60%));
 }
 
 #lightboxModal > .modalControls > .downloadImage {
@@ -119,69 +131,46 @@
 }
 
 #lightboxModal > .modalControls > .modalClose > svg {
+  position: relative;
+  top: -1px;
   right: -1px;
+  height: 38px;
+  width: 38px;
   filter: drop-shadow(0 0 1px rgb(0 0 0 / 60%)) drop-shadow(0 0 1px rgb(0 0 0 / 60%)) drop-shadow(0 0 1px rgb(0 0 0 / 90%));
 }
 
 #lightboxModal > .modalControls > .modalClose:hover {
-  color: #fff !important;
-  background: red;
-  filter: drop-shadow(0 0 4px red);
-}
-
-#lightboxModal > .modalControls > .modalNext,
-#lightboxModal > .modalControls > .modalPrev {
-  --a: -30px !important;
-  align-items: center;
-  z-index: 9999;
-  top: 50%;
-  height: 60px;
-  width: 85px;
-  padding: 0;
-  margin: 0;
-  border-radius: 100px;
-  box-shadow: 0 0 3px 1px #000;
-  color: var(--primary-500);
-  background: var(--input-background-fill) !important;
-  pointer-events: auto;
-  transition: .2s ease;
+  color: var(--sd-img-scripts-cb-c-h) !important;
+  box-shadow: var(--sd-img-scripts-cb-bs-h) !important;
+  background: red !important;
 }
 
 #lightboxModal > .modalControls > .modalNext {
-  justify-content: left;
-  right: var(--a);
+  justify-content: right;
+  right: 0;
+  border-radius: 100px 0 0 100px;
   transform-origin: right;
 }
 
 #lightboxModal > .modalControls > .modalPrev {
-  justify-content: right;
-  left: var(--a);
+  justify-content: left;
+  left: 0;
+  border-radius: 0 100px 100px 0;
   transform-origin: left;
 }
 
 #lightboxModal > .modalControls > .modalNext > svg,
 #lightboxModal > .modalControls > .modalPrev > svg {
-  --a: 12px !important;
+  display: flex;
   position: absolute;
-  height: 45px;
-  width: 40px;
+  height: 40px;
+  width: 42px;
   filter: drop-shadow(0 0 1px rgb(0 0 0 / 60%)) drop-shadow(0 0 0 rgb(0 0 0 / 90%));
 }
 
-#lightboxModal > .modalControls > .modalNext > svg {
-  left: var(--a);
-}
-
-#lightboxModal > .modalControls > .modalPrev > svg {
-  right: var(--a);
-}
-
-#lightboxModal > .modalControls > .modalNext:hover,
-#lightboxModal > .modalControls > .modalPrev:hover {
-  box-shadow: 0 0 1px 1px #000, 0 0 10px 0 var(--primary-500);
-  color: var(--body-text-color);
-  background: var(--primary-500) !important;
-  filter: drop-shadow(0 0 5px var(--primary-500));
+#lightboxModal.display > .modalControls > .modalNext,
+#lightboxModal.display > .modalControls > .modalPrev {
+  transform: scale(1);
 }
 
 #lightboxModal > .modalControls > .modalZoom,
